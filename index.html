@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道 7 天行程</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c14;
+    --surface: #12141f;
+    --surface2: #1a1d2e;
+    --cream: #ede3d1;
+    --cream-dim: #a89d8a;
+    --red: #c9392c;
+    --red-light: #e04535;
+    --gold: #c4923a;
+    --gold-light: #dda94a;
+    --line: rgba(237,227,209,0.1);
+    --font-display: 'Cormorant Garamond', 'Shippori Mincho', serif;
+    --font-body: 'Noto Serif TC', 'Shippori Mincho', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,57,44,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.15s ease;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.4;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 79px,
+        rgba(237,227,209,0.03) 80px
+      );
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -120px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(280px, 30vw, 480px);
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,57,44,0.15);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.5s forwards;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--red-light);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 300;
+    color: var(--cream-dim);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+    margin-bottom: 3rem;
+  }
+
+  .hero-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+
+  .hero-date-item {
+    text-align: center;
+  }
+
+  .hero-date-item .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-date-item .value {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .hero-date-sep {
+    width: 60px;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+  }
+  .hero-date-sep::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 5px; height: 5px;
+    border: 1px solid var(--red);
+    rotate: 45deg;
+    background: var(--bg);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* Overview table */
+  .overview {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .overview-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0;
+  }
+
+  .overview-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr;
+    gap: 2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+    transition: background 0.3s;
+  }
+
+  .overview-row:hover {
+    background: rgba(237,227,209,0.02);
+  }
+
+  .overview-day {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .overview-place {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .overview-place .date {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    margin-top: 0.2rem;
+    font-weight: 300;
+  }
+
+  .overview-highlights {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+
+  /* Days section */
+  .days {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .day-section {
+    position: relative;
+    margin-bottom: 8rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .day-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .day-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .day-number {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.85;
+    color: var(--red);
+    position: relative;
+  }
+
+  .day-number::after {
+    content: attr(data-en);
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    font-size: 0.55rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    opacity: 0.6;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+  }
+
+  .day-info {}
+
+  .day-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .day-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .day-travel {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Flight info */
+  .flight-card {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .flight-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .flight-route {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .flight-airport {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .flight-airport .city {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  .flight-arrow {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+  }
+
+  .flight-arrow::after {
+    content: '▶';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--red);
+    font-size: 0.6rem;
+  }
+
+  .flight-meta {
+    text-align: right;
+  }
+
+  .flight-num {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .flight-time {
+    font-size: 0.7rem;
+    color: var(--cream-dim);
+    line-height: 1.8;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.6rem;
+    width: 7px; height: 7px;
+    border: 1px solid var(--red);
+    background: var(--bg);
+    rotate: 45deg;
+  }
+
+  .timeline-item.food-item::before {
+    border-color: var(--gold);
+    background: rgba(196,146,58,0.15);
+  }
+
+  .timeline-time {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-item.food-item .timeline-time {
+    color: var(--gold);
+  }
+
+  .timeline-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .timeline-content p {
+    font-size: 0.82rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.15em 0.6em;
+    border: 1px solid currentColor;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .tag-paid { color: var(--red); }
+  .tag-free { color: var(--gold); }
+  .tag-food { color: var(--gold); border-color: var(--gold); }
+
+  /* Hotel card */
+  .hotel-card {
+    margin-top: 2.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hotel-icon {
+    font-size: 1.5rem;
+    opacity: 0.6;
+  }
+
+  .hotel-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .hotel-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--cream);
+  }
+
+  /* Route overview */
+  .route-section {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .route-flow {
+    max-width: 800px;
+    margin: 3rem auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .route-stop {
+    text-align: center;
+    padding: 0.5rem 1rem;
+  }
+
+  .route-stop .stop-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    display: block;
+  }
+
+  .route-stop .stop-day {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+
+  .route-arrow {
+    color: var(--red);
+    opacity: 0.5;
+    font-size: 0.7rem;
+    padding: 0 0.25rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  footer p {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    opacity: 0.5;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .overview-row { grid-template-columns: 60px 1fr; }
+    .overview-highlights { display: none; }
+    .flight-card { grid-template-columns: 1fr; }
+    .flight-label { writing-mode: initial; transform: none; }
+    .day-header { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent">道</div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">7 Days in Japan ・ Summer 2026</p>
+    <h1 class="hero-title">北<em>海</em>道</h1>
+    <p class="hero-subtitle">7 天行程手冊</p>
+    <div class="hero-dates">
+      <div class="hero-date-item">
+        <span class="label">出發</span>
+        <span class="value">7.26</span>
+      </div>
+      <div class="hero-date-sep"></div>
+      <div class="hero-date-item">
+        <span class="label">抵達</span>
+        <span class="value">7.28</span>
+      </div>
+      <div class="hero-date-sep"></div>
+      <div class="hero-date-item">
+        <span class="label">返台</span>
+        <span class="value">8.01</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <p class="section-label">Route Overview</p>
+  <div class="overview-grid">
+    <div class="overview-row">
+      <div class="overview-day">01</div>
+      <div class="overview-place">
+        新千歲 → 登別
+        <span class="date">7月26日</span>
+      </div>
+      <div class="overview-highlights">伊達時代村、地獄谷、熊牧場、閻魔堂、湯鬼神遊行</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">02</div>
+      <div class="overview-place">
+        登別 → 洞爺湖
+        <span class="date">7月27日</span>
+      </div>
+      <div class="overview-highlights">坐船、昭和新山、有珠山纜車、西山火口、花火大會、螃蟹</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">03</div>
+      <div class="overview-place">
+        洞爺湖 → 函館
+        <span class="date">7月28日</span>
+      </div>
+      <div class="overview-highlights">大沼途中停靠、朝市海鮮丼、五稜郭、修道院、金森倉庫、函館山夜景</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">04</div>
+      <div class="overview-place">
+        函館 → 小樽
+        <span class="date">7月29日</span>
+      </div>
+      <div class="overview-highlights">長万部かにめし途中停靠、三角市場、藍洞、堺町通り、小樽運河</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">05</div>
+      <div class="overview-place">
+        小樽 → 札幌
+        <span class="date">7月30日</span>
+      </div>
+      <div class="overview-highlights">白色戀人工廠、北海道神宮、大通公園、時計台、藻岩山夜景、すすきの</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">06</div>
+      <div class="overview-place">
+        美瑛・富良野
+        <span class="date">7月31日</span>
+      </div>
+      <div class="overview-highlights">アルテピアッツァ、パッチワーク路、青池、白鬚瀑布、四季彩之丘、薰衣草</div>
+    </div>
+    <div class="overview-row">
+      <div class="overview-day">07</div>
+      <div class="overview-place">
+        返回新千歲
+        <span class="date">8月1日</span>
+      </div>
+      <div class="overview-highlights">札幌最後巡禮、機場掃貨、新千歲溫泉、19:10 登機</div>
+    </div>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section class="days">
+
+  <!-- Day 1 -->
+  <div class="day-section" data-day="1">
+    <div class="day-header">
+      <div class="day-number" data-en="Day One">01</div>
+      <div class="day-info">
+        <div class="day-date">7月26日 / Saturday</div>
+        <div class="day-title">新千歲 → 登別</div>
+        <div class="day-travel">車程約 1 小時</div>
+      </div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-label">去程班機</div>
+      <div class="flight-route">
+        <div class="flight-airport">
+          TPE
+          <span class="city">桃園 T1</span>
+        </div>
+        <div class="flight-arrow"></div>
+        <div class="flight-airport">
+          CTS
+          <span class="city">新千歲機場</span>
+        </div>
+      </div>
+      <div class="flight-meta">
+        <div class="flight-num">越捷 VZ570</div>
+        <div class="flight-time">
+          02:50 出發<br>
+          07:35 抵達<br>
+          飛行 3 小時 45 分
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item food-item">
+        <div class="timeline-time">早上・新千歲機場</div>
+        <div class="timeline-content">
+          <h3>機場快速掃一圈 <span class="tag tag-food">美食</span></h3>
+          <p>Kinotouya 牛奶冰淇淋先嚐鮮，回程再好好逛。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午・出發</div>
+        <div class="timeline-content">
+          <h3>前往登別</h3>
+          <p>取車後出發，車程約 1 小時。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-content">
+          <h3>登別伊達時代村 <span class="tag tag-paid">要買票</span></h3>
+          <p>江戶時代街道重現，忍者秀、武士表演、手裏劍道場，約 2〜3 小時。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>登別地獄谷 <span class="tag tag-paid">要買票</span></h3>
+          <p>煙霧繚繞，超壯觀的火山噴氣地形。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>登別熊牧場 <span class="tag tag-paid">要買票</span></h3>
+          <p>搭纜車看棕熊。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-content">
+          <h3>閻魔堂 <span class="tag tag-free">免費</span></h3>
+          <p>整點鬼門開演出，免費觀看。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">中午／晚餐</div>
+        <div class="timeline-content">
+          <h3>登別溫泉街 <span class="tag tag-food">美食</span></h3>
+          <p>閻魔堂附近餐廳用餐。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">夜晚</div>
+        <div class="timeline-content">
+          <h3>湯鬼神遊行 <span class="tag tag-free">免費</span></h3>
+          <p>溫泉街巡行表演，夏季每晚舉行。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿</div>
+        <div class="hotel-name">Showa-i – Villa ／ 登別</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section" data-day="2">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Two">02</div>
+      <div class="day-info">
+        <div class="day-date">7月27日 / Sunday</div>
+        <div class="day-title">登別 → 洞爺湖</div>
+        <div class="day-travel">車程約 50 分鐘</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">早上</div>
+        <div class="timeline-content">
+          <h3>悠閒退房，開往洞爺湖</h3>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-content">
+          <h3>洞爺湖遊覽船</h3>
+          <p>坐船欣賞湖光山色。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">中午</div>
+        <div class="timeline-content">
+          <h3>湖畔洋食屋 <span class="tag tag-food">漢堡</span></h3>
+          <p>洞爺湖畔餐廳，湖畔洋食屋漢堡。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>昭和新山</h3>
+          <p>麥田中噴發誕生的熔岩丘，世界罕見奇景，可步行觀察。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>有珠山纜車</h3>
+          <p>搭纜車俯瞰洞爺湖全景。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>西山火口散策路</h3>
+          <p>2000 年噴火遺跡步道，可看被地震隆起的道路與掩埋建築。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-content">
+          <h3>洞爺湖畔散步</h3>
+          <p>湖邊自由漫步。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">晚餐</div>
+        <div class="timeline-content">
+          <h3>螃蟹吃到飽 <span class="tag tag-food">美食</span></h3>
+          <p>洞爺湖溫泉旅館晚餐方案。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">夜晚・20:45</div>
+        <div class="timeline-content">
+          <h3>洞爺湖花火大會</h3>
+          <p>每年約 4/28〜10/31 每晚施放。</p>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿</div>
+        <div class="hotel-name">Hotel Sol at Lake Toya ／ 洞爺湖</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-section" data-day="3">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Three">03</div>
+      <div class="day-info">
+        <div class="day-date">7月28日 / Monday</div>
+        <div class="day-title">洞爺湖 → 函館</div>
+        <div class="day-travel">車程約 2 小時 20 分</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">早上</div>
+        <div class="timeline-content">
+          <h3>退房出發往函館</h3>
+          <p>路上便利商店補給。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠①・森町</div>
+        <div class="timeline-content">
+          <h3>道の駅 YOU・遊・もり <span class="tag tag-food">かきめし</span></h3>
+          <p>距洞爺湖約 1 小時。名物かきめし（蛤仔飯便當，森町特產）。短暫休息補給飲料。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠②・大沼</div>
+        <div class="timeline-content">
+          <h3>大沼国定公園 <span class="tag tag-food">大沼だんご</span></h3>
+          <p>距函館約 40 分鐘前，駒ヶ岳倒映湖面絕景。沼の家「大沼だんご」（1905 年創業名物）。沿湖畔步道散步拍照約 30〜45 分鐘。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">中午・函館</div>
+        <div class="timeline-content">
+          <h3>函館朝市 <span class="tag tag-food">海鮮丼</span></h3>
+          <p>必吃海鮮丼。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>五稜郭 & 五稜郭塔</h3>
+          <p>星形要塞 + 瞭望台。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>トラピスチヌ修道院</h3>
+          <p>北海道最古老女子修道院，玫瑰花園與西式建築。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-content">
+          <h3>元町散步</h3>
+          <p>教會群、西洋異人館、旧函館区公会堂，接著逛金森紅磚倉庫（咖啡廳與伴手禮）。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">晚餐</div>
+        <div class="timeline-content">
+          <h3>幸運小丑漢堡 或 函館鹽拉麵 <span class="tag tag-food">美食</span></h3>
+          <p>函館限定速食 or 道地鹽系拉麵。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">夜晚</div>
+        <div class="timeline-content">
+          <h3>函館山夜景</h3>
+          <p>搭纜車，號稱百萬夜景。</p>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿（含早餐）</div>
+        <div class="hotel-name">Hotel Enoe Hakodate ／ 函館</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day-section" data-day="4">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Four">04</div>
+      <div class="day-info">
+        <div class="day-date">7月29日 / Tuesday</div>
+        <div class="day-title">函館 → 小樽</div>
+        <div class="day-travel">車程約 4 小時</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">早上</div>
+        <div class="timeline-content">
+          <h3>退房出發往小樽</h3>
+          <p>路上便利商店補給。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠①・長万部</div>
+        <div class="timeline-content">
+          <h3>かにめし本舗かなや <span class="tag tag-food">かにめし</span></h3>
+          <p>距函館約 1.5 小時。北海道必吃車站便當。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠②・黒松内</div>
+        <div class="timeline-content">
+          <h3>道の駅 くろまつない <span class="tag tag-food">起司披薩</span></h3>
+          <p>地產起司名物黒松内産チーズ手作りピザ。山毛欅樹北限之地。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠③・ニセコ</div>
+        <div class="timeline-content">
+          <h3>ニセコミルク工房（高橋牧場）<span class="tag tag-food">泡芙・冰淇淋</span></h3>
+          <p>現做シュークリーム（點單後現擠奶油）、自家製冰淇淋。背景是羊蹄山，最美牧場景觀之一。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">途中停靠④・中山峠</div>
+        <div class="timeline-content">
+          <h3>道の駅 望羊中山 <span class="tag tag-food">あげいも</span></h3>
+          <p>名物炸薯球（中山峠限定）。展望台可正面眺望羊蹄山全景，必拍。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">中午・小樽</div>
+        <div class="timeline-content">
+          <h3>三角市場 <span class="tag tag-food">海鮮丼</span></h3>
+          <p>必吃海鮮丼。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>青の洞窟</h3>
+          <p>搭船看藍洞與奇岩。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>堺町通り散策</h3>
+          <p>北一硝子、小樽オルゴール堂、メルヘン交差点，約 1 小時逛街。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-content">
+          <h3>天狗山纜車</h3>
+          <p>看小樽市景與夕陽。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">晚餐</div>
+        <div class="timeline-content">
+          <h3>Toriton 迴轉壽司 <span class="tag tag-food">美食</span></h3>
+          <p>小樽運河散步後用餐。</p>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿</div>
+        <div class="hotel-name">楽Home ／ 小樽</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="day-section" data-day="5">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Five">05</div>
+      <div class="day-info">
+        <div class="day-date">7月30日 / Wednesday</div>
+        <div class="day-title">小樽 → 札幌</div>
+        <div class="day-travel">車程約 50 分鐘</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item food-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-content">
+          <h3>白色戀人工廠 <span class="tag tag-food">限定泡芙</span></h3>
+          <p>吃限定泡芙，工廠內午餐 或 Majisand 水果三明治（當點心）。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-content">
+          <h3>北海道神宮 & 円山公園</h3>
+          <p>寧靜森林神社，散步賞景。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>大通公園 & 電視塔 <span class="tag tag-food">Kumo Café</span></h3>
+          <p>天氣好散步拍照，順道嚐 Kumo Café 棉花糖冰淇淋。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>時計台</h3>
+          <p>札幌地標，外觀拍照。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <h3>二条市場</h3>
+          <p>在地鮮魚市場，比朝市更道地。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">晚餐</div>
+        <div class="timeline-content">
+          <h3>湯咖哩 GARAKU 或 奧之商店 <span class="tag tag-food">美食</span></h3>
+          <p>雞腿野菜湯咖哩。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">夜晚</div>
+        <div class="timeline-content">
+          <h3>藻岩山夜景</h3>
+          <p>搭纜車欣賞札幌夜景。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">深夜</div>
+        <div class="timeline-content">
+          <h3>すすきの 散步</h3>
+          <p>北海道最大歡樂街，感受夜晚氛圍。</p>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿（含早餐）</div>
+        <div class="hotel-name">VESSEL INN SAPPORO NAKAJIMA PARK ／ 札幌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="day-section" data-day="6">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Six">06</div>
+      <div class="day-info">
+        <div class="day-date">7月31日 / Thursday</div>
+        <div class="day-title">美瑛・富良野</div>
+        <div class="day-travel">札幌出發，車程約 2.5 小時（早起！）</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item food-item">
+        <div class="timeline-time">早上・出發</div>
+        <div class="timeline-content">
+          <h3>早起出發 <span class="tag tag-food">7-11 抹茶拿鐵</span></h3>
+          <p>路上喝 7-11 自製抹茶拿鐵。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">途中停靠・美唄</div>
+        <div class="timeline-content">
+          <h3>アルテピアッツァ美唄 <span class="tag tag-free">免費</span></h3>
+          <p>廢棄小學改造的野外彫刻公園，安田侃作品。距札幌約 1 小時，是美瑛前最佳中繼站，約 1 小時。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午・美瑛</div>
+        <div class="timeline-content">
+          <h3>パッチワークの路</h3>
+          <p>丘陵農田拼布景觀。ケンとメリーの木、親子の木、セブンスターの木。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-content">
+          <h3>美瑛青池 & 白鬚瀑布</h3>
+          <p>相距 3 分鐘車程的絕景。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">中午</div>
+        <div class="timeline-content">
+          <h3>四季彩之丘 <span class="tag tag-food">園區輕食</span></h3>
+          <p>花田丘陵，園區內輕食。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">下午・富良野</div>
+        <div class="timeline-content">
+          <h3>富田農場 <span class="tag tag-food">薰衣草冰淇淋</span></h3>
+          <p>薰衣草花田。哈密瓜與薰衣草冰淇淋。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-content">
+          <h3>森林精靈陽台</h3>
+          <p>黃昏氣氛最美。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">晚上</div>
+        <div class="timeline-content">
+          <h3>明水公園（時間夠就去）+ 富良野晚餐 <span class="tag tag-food">美食</span></h3>
+          <p>富良野當地餐廳，之後返回札幌（約 2 小時）。</p>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">&#9675;</div>
+      <div>
+        <div class="hotel-label">今晚住宿</div>
+        <div class="hotel-name">VESSEL INN SAPPORO NAKAJIMA PARK ／ 札幌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="day-section" data-day="7">
+    <div class="day-header">
+      <div class="day-number" data-en="Day Seven">07</div>
+      <div class="day-info">
+        <div class="day-date">8月1日 / Friday</div>
+        <div class="day-title">返回新千歲機場</div>
+        <div class="day-travel">札幌出發，車程約 1 小時・建議 16:00 前抵達</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item food-item">
+        <div class="timeline-time">下午前・札幌</div>
+        <div class="timeline-content">
+          <h3>吉山商店拉麵 <span class="tag tag-food">最後一餐</span></h3>
+          <p>最後一餐道地拉麵。二条市場或狸小路掃最後伴手禮。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午・16:00 前</div>
+        <div class="timeline-content">
+          <h3>前往新千歲機場</h3>
+          <p>車程約 1 小時，建議 16:00 前抵達（預留 3 小時）。還車 + check-in + 安檢建議預留至少 2.5 小時。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">機場・2F</div>
+        <div class="timeline-content">
+          <h3>生鮮 & 紀念品 <span class="tag tag-food">掃貨</span></h3>
+          <p>Kinotouya 牛奶冰淇淋、札幌農學校伴手禮、Milk Stand。</p>
+        </div>
+      </div>
+      <div class="timeline-item food-item">
+        <div class="timeline-time">機場・3F</div>
+        <div class="timeline-content">
+          <h3>美食街 <span class="tag tag-food">美光軒拉麵</span></h3>
+          <p>若午餐沒吃可在此補上。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">機場・4F</div>
+        <div class="timeline-content">
+          <h3>限定店 & 新千歲機場溫泉</h3>
+          <p>逛逛買買，搭機前最後泡一次溫泉！</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">19:10</div>
+        <div class="timeline-content">
+          <h3>還車・登機</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="flight-card" style="margin-top:2.5rem; border-left-color: var(--red);">
+      <div class="flight-label" style="color:var(--red)">回程班機</div>
+      <div class="flight-route">
+        <div class="flight-airport">
+          CTS
+          <span class="city">新千歲機場</span>
+        </div>
+        <div class="flight-arrow"></div>
+        <div class="flight-airport">
+          TPE
+          <span class="city">桃園 T1</span>
+        </div>
+      </div>
+      <div class="flight-meta">
+        <div class="flight-num">酷航 TR893</div>
+        <div class="flight-time">
+          19:10 出發<br>
+          22:35 抵達<br>
+          飛行 4 小時 25 分
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ROUTE -->
+<section class="route-section">
+  <p class="section-label">Complete Route</p>
+  <div class="route-flow">
+    <div class="route-stop">
+      <span class="stop-name">新千歲</span>
+      <span class="stop-day">Day 1</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">登別</span>
+      <span class="stop-day">Day 1–2</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">洞爺湖</span>
+      <span class="stop-day">Day 2–3</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">函館</span>
+      <span class="stop-day">Day 3–4</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">小樽</span>
+      <span class="stop-day">Day 4–5</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">札幌</span>
+      <span class="stop-day">Day 5–7</span>
+    </div>
+    <div class="route-arrow">&#8594;</div>
+    <div class="route-stop">
+      <span class="stop-name">美瑛・富良野</span>
+      <span class="stop-day">Day 6</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>北海道 7 天行程 ・ 2026.07.26 — 08.01</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  // Scroll reveal
+  const sections = document.querySelectorAll('.day-section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
